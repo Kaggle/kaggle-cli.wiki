@@ -18,6 +18,7 @@ Currently, we're only supporting a small subset of metadata for the following co
     1. Your username or organization slug (if you are a member of an organization).
     2. A unique Dataset slug, must be between 3 and 50 characters in length.
   * `licenses`: Must have exactly one entry that specifies the license. Only `name` is evaluated, all other information is ignored. See below for options.
+  * `description`: Description for the dataset.
 * `kaggle datasets version` (create a new version for an existing Dataset):
   * `id`: The URL slug of the dataset you want to update (see above). You must be the owner or otherwise have edit rights for this dataset.
 

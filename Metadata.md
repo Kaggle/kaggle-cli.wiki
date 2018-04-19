@@ -3,12 +3,31 @@ The Kaggle API follows the [Data Package specification](https://frictionlessdata
 Here's a basic example for `datapackage.json`:
 ```
 {
-   "title": "My awesome Dataset", 
-   "id": "timoboz/my-awesome-dataset", 
-   "licenses": [{"name": "CC0-1.0"}]
+  "title": "My Awesome Dataset", 
+  "id": "timoboz/my-awesome-dataset", 
+  "licenses": [{"name": "CC0-1.0"}]
 }
 ```
 You can also use the API command `kaggle datasets init -p /path/to/dataset` to have the API create this file for you.
+
+Here's an example containing file metadata:
+```
+{
+  "title": "My Awesome Dataset", 
+  "id": "timoboz/my-awesome-dataset", 
+  "licenses": [{"name": "CC0-1.0"}],
+  "resources": [
+    {
+      "path": "my-awesome-data.csv",
+      "description": "This is my awesome data!"
+    },
+    {
+      "path": "my-awesome-extra-file.txt",
+      "description": "This is my awesome extra file!"
+    }
+  ]
+}
+```
 
 ## Contents
 Currently, we're only supporting a small subset of metadata for the following commands:
@@ -19,8 +38,14 @@ Currently, we're only supporting a small subset of metadata for the following co
     2. A unique Dataset slug, must be between 3 and 50 characters in length.
   * `licenses`: Must have exactly one entry that specifies the license. Only `name` is evaluated, all other information is ignored. See below for options.
   * `description`: Description for the dataset.
+  * `resources`: Contains an array of files that are being uploaded.  (Note - this is not required, nor if included, does it need to include all of the files to be uploaded.):
+    * `path`: File path.
+    * `description`: File description.
 * `kaggle datasets version` (create a new version for an existing Dataset):
   * `id`: The URL slug of the dataset you want to update (see above). You must be the owner or otherwise have edit rights for this dataset.
+  * `resources`: Contains an array of files that are being uploaded.  (Note - this is not required, nor if included, does it need to include all of the files to be uploaded.):
+    * `path`: File path.
+    * `description`: File description.
 
 We will add further metadata processing in upcoming versions of the API.
 

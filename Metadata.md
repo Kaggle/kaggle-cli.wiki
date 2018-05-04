@@ -19,7 +19,26 @@ Here's an example containing file metadata:
   "resources": [
     {
       "path": "my-awesome-data.csv",
-      "description": "This is my awesome data!"
+      "description": "This is my awesome data!",
+      "schema": {
+        "fields": [
+          {
+            "name": "StringField",
+            "description": "String field description",
+            "type": "string"
+          },
+          {
+            "name": "NumberField",
+            "description": "Number field description",
+            "type": "number"
+          },
+          {
+            "name": "DateTimeField",
+            "description": "Date time field description",
+            "type": "string"
+          }
+        ]
+      }
     },
     {
       "path": "my-awesome-extra-file.txt",
@@ -46,6 +65,11 @@ Currently, we're only supporting a small subset of metadata for the following co
   * `resources`: Contains an array of files that are being uploaded.  (Note - this is not required, nor if included, does it need to include all of the files to be uploaded.):
     * `path`: File path.
     * `description`: File description.
+    * `schema`: File schema (definition below):
+      * `fields`: Array of fields in the dataset
+        * `name`: Field name
+        * `title`: Field description
+        * `type`: Field type.  Valid types are defined in the [Frictionless Data Table Schema](https://frictionlessdata.io/specs/table-schema/#types-and-formats)
 
 We will add further metadata processing in upcoming versions of the API.
 

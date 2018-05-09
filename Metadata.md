@@ -66,7 +66,7 @@ Currently, we're only supporting a small subset of metadata for the following co
     * `path`: File path.
     * `description`: File description.
     * `schema`: File schema (definition below):
-      * `fields`: Array of fields in the dataset.  Please note that this needs to include ALL of the fields in the data or they will not be matched up correctly.  A later version of the API will fix this bug.
+      * `fields`: Array of fields in the dataset.  Please note that this needs to include ALL of the fields in the data in order or they will not be matched up correctly.  A later version of the API will fix this bug.
         * `name`: Field name
         * `title`: Field description
         * `type`: Field type.  Valid types are defined in the [Frictionless Data Table Schema](https://frictionlessdata.io/specs/table-schema/#types-and-formats)

@@ -35,7 +35,7 @@ Here's an example containing file metadata:
           {
             "name": "DateTimeField",
             "description": "Date time field description",
-            "type": "string"
+            "type": "datetime"
           }
         ]
       }

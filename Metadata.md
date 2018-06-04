@@ -44,6 +44,10 @@ Here's an example containing file metadata:
       "path": "my-awesome-extra-file.txt",
       "description": "This is my awesome extra file!"
     }
+  ],
+  "keywords": [
+    "beginner",
+    "tutorial"
   ]
 }
 ```
@@ -70,6 +74,7 @@ Currently, we're only supporting a small subset of metadata for the following co
         * `name`: Field name
         * `title`: Field description
         * `type`: Field type.  Valid types are defined in the [Frictionless Data Table Schema](https://frictionlessdata.io/specs/table-schema/#types-and-formats)
+  * `keywords`: Contains an array of strings that correspond to an existing tag on Kaggle.  If a specified tag doesn't exist, the upload will continue, but that specific tag won't be added.  
 
 We will add further metadata processing in upcoming versions of the API.
 

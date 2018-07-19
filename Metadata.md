@@ -1,6 +1,6 @@
 The Kaggle API follows the [Data Package specification](https://frictionlessdata.io/specs/data-package/) for specifying metadata when creating new Datasets and Dataset versions. Next to your files, you have to put a special `datapackage.json` file in your upload folder alongside the files for each new Dataset (version). 
 
-Here's a basic example for `datapackage.json`:
+Here's a basic example for `dataset-metadata.json`:
 ```
 {
   "title": "My Awesome Dataset", 
@@ -68,6 +68,11 @@ Currently, we're only supporting a small subset of metadata for the following co
   * `resources`: Contains an array of files that are being uploaded.  (Note - this is not required, nor if included, does it need to include all of the files to be uploaded.):
     * `path`: File path.
     * `description`: File description.
+    * `schema`: File schema (definition below):
+      * `fields`: Array of fields in the dataset.  Please note that this needs to include ALL of the fields in the data in order or they will not be matched up correctly.  A later version of the API will fix this bug.
+        * `name`: Field name
+        * `title`: Field description
+        * `type`: Field type.  Valid types are defined in the [Frictionless Data Table Schema](https://frictionlessdata.io/specs/table-schema/#types-and-formats)
   * `keywords`: Contains an array of strings that correspond to an existing tag on Kaggle.  If a specified tag doesn't exist, the upload will continue, but that specific tag won't be added.  
 * `kaggle datasets version` (create a new version for an existing Dataset):
   * `subtitle`: Subtitle of the dataset, must be between 20 and 80 characters in length.
@@ -97,3 +102,4 @@ You can specify the following licenses for your datasets:
 - `copyright-authors`: Data files © Original Authors
 - `other`: Other (specified in description)
 - `unknown`: Unknown
+

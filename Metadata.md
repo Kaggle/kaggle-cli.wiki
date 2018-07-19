@@ -14,6 +14,8 @@ Here's an example containing file metadata:
 ```
 {
   "title": "My Awesome Dataset", 
+  "subtitle": "My awesomer subtitle",
+  "description": "My awesomest description",
   "id": "timoboz/my-awesome-dataset", 
   "licenses": [{"name": "CC0-1.0"}],
   "resources": [
@@ -56,6 +58,8 @@ Here's an example containing file metadata:
 Currently, we're only supporting a small subset of metadata for the following commands:
 * `kaggle datasets create` (create a new Dataset):
   * `title`: Title of the dataset, must be between 6 and 50 characters in length.
+  * `subtitle`: Subtitle of the dataset, must be between 20 and 80 characters in length.
+  * `description`: Description of the dataset. 
   * `id`: The URL slug of your new dataset, a combination of:
     1. Your username or organization slug (if you are a member of an organization).
     2. A unique Dataset slug, must be between 3 and 50 characters in length.
@@ -64,7 +68,10 @@ Currently, we're only supporting a small subset of metadata for the following co
   * `resources`: Contains an array of files that are being uploaded.  (Note - this is not required, nor if included, does it need to include all of the files to be uploaded.):
     * `path`: File path.
     * `description`: File description.
+  * `keywords`: Contains an array of strings that correspond to an existing tag on Kaggle.  If a specified tag doesn't exist, the upload will continue, but that specific tag won't be added.  
 * `kaggle datasets version` (create a new version for an existing Dataset):
+  * `subtitle`: Subtitle of the dataset, must be between 20 and 80 characters in length.
+  * `description`: Description of the dataset. 
   * `id`: The URL slug of the dataset you want to update (see above). You must be the owner or otherwise have edit rights for this dataset.
   * `resources`: Contains an array of files that are being uploaded.  (Note - this is not required, nor if included, does it need to include all of the files to be uploaded.):
     * `path`: File path.
@@ -90,5 +97,3 @@ You can specify the following licenses for your datasets:
 - `copyright-authors`: Data files © Original Authors
 - `other`: Other (specified in description)
 - `unknown`: Unknown
-
-

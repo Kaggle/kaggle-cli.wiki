@@ -1,4 +1,4 @@
-The Kaggle API follows the [Data Package specification](https://frictionlessdata.io/specs/data-package/) for specifying metadata when creating new Datasets and Dataset versions. Next to your files, you have to put a special `datapackage.json` file in your upload folder alongside the files for each new Dataset (version). 
+The Kaggle API follows the [Data Package specification](https://frictionlessdata.io/specs/data-package/) for specifying metadata when creating new Datasets and Dataset versions. Next to your files, you have to put a special `dataset-metadata.json` file in your upload folder alongside the files for each new Dataset (version). 
 
 Here's a basic example for `dataset-metadata.json`:
 ```

@@ -14,7 +14,8 @@ Here's a basic example for `kernel-metadata.json`:
   "enable_internet": "false",
   "dataset_sources": ["timoboz/my-awesome-dataset"],
   "competition_sources": [],
-  "kernel_sources": []
+  "kernel_sources": [],
+  "model_sources": []
 }
 ```
 You can also use the API command `kaggle kernels init -p /path/to/kernel` to have the API create this file for you for a new kernel. If you wish to get the metadata for an existing kernel, you can use `kaggle kernels pull -p /path/to/download -k username/kernel-slug -m`.

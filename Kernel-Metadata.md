@@ -37,5 +37,6 @@ We currently support the following metadata fields for kernels.
 * `dataset_sources`: A list of dataset sources, specified as `"username/dataset-slug"`
 * `competition_sources`: A list of competition sources, specified as `"competition-slug"`
 * `kernel_sources`: A list of kernel sources, specified as `"username/kernel-slug"`
+* `model_sources`: A list of model sources, specified as `"username/model-slug/framework/variation-slug/version-number"`
 
 We will add further metadata processing in upcoming versions of the API.

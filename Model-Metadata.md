@@ -20,7 +20,6 @@ Here's a basic example for `model-metadata.json`:
   "ownerSlug": "INSERT_OWNER_SLUG_HERE",
   "title": "INSERT_TITLE_HERE",
   "slug": "INSERT_SLUG_HERE",
-  "licenseName": "Apache 2.0",
   "subtitle": "",
   "isPrivate": true,
   "description": "Model Card Markdown, see below",
@@ -44,6 +43,44 @@ We currently support the following metadata fields for models.
 * `description`: the model's card in markdown syntax (see the template below)
 * `publishTime`: the original publishing time of the model
 * `provenanceSources`: the provenance of the model
+
+### Description
+
+You can find a template of the model card on this wiki page: https://github.com/Kaggle/kaggle-api/wiki/Model-Card
+
+## Model Instance
+
+To create a model instance, a special `model-instance-metadata.json` file must be specified. 
+
+Here's a basic example for `model-instance-metadata.json`:
+```
+{
+  "ownerSlug": "INSERT_OWNER_SLUG_HERE",
+  "modelSlug": "INSERT_EXISTING_MODEL_SLUG_HERE",
+  "instanceSlug": "INSERT_INSTANCE_SLUG_HERE",
+  "framework": "INSERT_FRAMEWORK_HERE",
+  "overview": "",
+  "usage": "Usage Markdown, see below",
+  "licenseName": "Apache 2.0",
+  "fineTunable": False,
+  "trainingData": []
+}
+```
+
+You can also use the API command `kaggle models instances init -p /path/to/model-instance` to have the API create this file for you for a new model instance.
+
+### Contents
+
+We currently support the following metadata fields for model instances.
+
+* `ownerSlug`: the slug of the user or organization of the model
+* `modelSlug`: the existing model's slug
+* `instanceSlug`: the slug of the instance
+* `framework`: the instance's framework (possible options: `tensorFlow1`,`tensorFlow2`,`tfLite`,`tfJs`,`pyTorch`,`jax`,`coral`)
+* `overview`: a short overview of the instance
+* `usage`: the instance's usage in markdown syntax (see the template below)
+* `fineTunable`: whether the instance is fine tunable
+* `trainingData`: a list of training data in the form of strings, URLs, Kaggle Datasets, etc...
 
 ### Licenses
 
@@ -71,43 +108,6 @@ Here is a list of the available licenses for models:
 - MIT
 - ODC Attribution License (ODC-By)
 - ODC Public Domain Dedication and Licence (PDDL)
-
-### Description
-
-You can find a template of the model card on this wiki page: https://github.com/Kaggle/kaggle-api/wiki/Model-Card
-
-## Model Instance
-
-To create a model instance, a special `model-instance-metadata.json` file must be specified. 
-
-Here's a basic example for `model-instance-metadata.json`:
-```
-{
-  "ownerSlug": "INSERT_OWNER_SLUG_HERE",
-  "modelSlug": "INSERT_EXISTING_MODEL_SLUG_HERE",
-  "instanceSlug": "INSERT_INSTANCE_SLUG_HERE",
-  "framework": "INSERT_FRAMEWORK_HERE",
-  "overview": "",
-  "usage": "Usage Markdown, see below",
-  "fineTunable": False,
-  "trainingData": []
-}
-```
-
-You can also use the API command `kaggle models instances init -p /path/to/model-instance` to have the API create this file for you for a new model instance.
-
-### Contents
-
-We currently support the following metadata fields for model instances.
-
-* `ownerSlug`: the slug of the user or organization of the model
-* `modelSlug`: the existing model's slug
-* `instanceSlug`: the slug of the instance
-* `framework`: the instance's framework (possible options: `tensorFlow1`,`tensorFlow2`,`tfLite`,`tfJs`,`pyTorch`,`jax`,`coral`)
-* `overview`: a short overview of the instance
-* `usage`: the instance's usage in markdown syntax (see the template below)
-* `fineTunable`: whether the instance is fine tunable
-* `trainingData`: a list of training data in the form of strings, URLs, Kaggle Datasets, etc...
 
 ### Usage
 

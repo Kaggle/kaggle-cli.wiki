@@ -113,20 +113,11 @@ Here is a list of the available licenses for models:
 
 You can find a template of the Usage markdown on this wiki page: https://github.com/Kaggle/kaggle-api/wiki/ModelInstance-Usage
 
-## Model Instance Version
+The following template variables can be used in this markdown: 
 
-To create a model instance version, a special `model-instance-version-metadata.json` file must be specified. 
-
-Here's a basic example for `model-instance-version-metadata.json`:
-```
-{
-  "ownerSlug": "INSERT_OWNER_SLUG_HERE",
-  "modelSlug": "INSERT_EXISTING_MODEL_SLUG_HERE",
-  "instanceSlug": "INSERT_EXISTING_INSTANCE_SLUG_HERE",
-  "framework": "INSERT_EXISTING_FRAMEWORK_SLUG_HERE",
-  "versionNotes": "",
-}
-```
-
-You can also use the API command `kaggle models instances versions init -p /path/to/model-instance -version` to have the API create this file for you for a new model instance version.
-
+- `${VERSION_NUMBER}` is replaced by the version number when rendered
+- `${VARIATION_SLUG}` is replaced by the variation slug when rendered
+- `${FRAMEWORK}` is replaced by the framework name
+- `${PATH}` is replaced by `/kaggle/input/<model_slug>/<framework>/<variation_slug>/<version>`.
+- `${FILEPATH}` is replaced by `/kaggle/input/<model_slug>/<framework>/<variation_slug>/<version>/<filename>`. This value is only defined if the databundle contain a single file
+- `${URL}` is replaced by the absolute URL of the model

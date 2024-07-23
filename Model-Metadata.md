@@ -1,14 +1,16 @@
 A full model is composed of 3 types of entities:
 
 1. The model
-2. The instances
-3. The instance versions
+2. The instances (also called variations)
+3. The instance versions (also called version of a variation)
 
 Let's take the example of [efficientnet](https://www.kaggle.com/models/tensorflow/efficientnet) to explain these entities.
 
 A model like `efficientnet` contains multiple instances.
 
 An instance is a specific variation of the model (e.g. B0, B1, ...) with a certain framework (e.g. TensorFlow2).
+
+You can find more documentation on how to name your model and variations [here](https://admin.kaggle.com/docs/models#name-model).
 
 ## Model
 
@@ -37,7 +39,6 @@ We currently support the following metadata fields for models.
 * `ownerSlug`: the slug of the user or organization
 * `title`: the model's title
 * `slug`: the model's slug (unique per owner)
-* `licenseName`: the name of the license (see the list below)
 * `subtitle`: the model's subtitle
 * `isPrivate`: whether or not the model should be private (only visible by the owners). If not specified, will be `true`
 * `description`: the model's card in markdown syntax (see the template below)
@@ -48,7 +49,7 @@ We currently support the following metadata fields for models.
 
 You can find a template of the model card on this wiki page: https://github.com/Kaggle/kaggle-api/wiki/Model-Card
 
-## Model Instance
+## Model Instance (a.k.a Model Variation)
 
 To create a model instance, a special `model-instance-metadata.json` file must be specified. 
 
@@ -79,6 +80,7 @@ We currently support the following metadata fields for model instances.
 * `framework`: the instance's framework (possible options: `tensorFlow1`,`tensorFlow2`,`tfLite`,`tfJs`,`pyTorch`,`jax`,`coral`)
 * `overview`: a short overview of the instance
 * `usage`: the instance's usage in markdown syntax (see the template below)
+* `licenseName`: the name of the license (see the list below)
 * `fineTunable`: whether the instance is fine tunable
 * `trainingData`: a list of training data in the form of strings, URLs, Kaggle Datasets, etc...
 

@@ -79,7 +79,7 @@ We currently support the following metadata fields for model instances.
 * `instanceSlug`: the slug of the instance
 * `framework`: the instance's framework (see the list below)
 * `overview`: a short overview of the instance
-* `usage`: the instance's usage in markdown syntax (see the template below)
+* `usage`: the instance's usage in markdown syntax (see more info below)
 * `licenseName`: the name of the license (see the list below)
 * `fineTunable`: whether the instance is fine tunable
 * `trainingData`: a list of training data in the form of strings, URLs, Kaggle Datasets, etc...
@@ -138,9 +138,9 @@ Here is a list of the available licenses for models:
 - ODC Attribution License (ODC-By)
 - ODC Public Domain Dedication and Licence (PDDL)
 
-### Usage
+#### Usage
 
-You can find a template of the Usage markdown on this wiki page: https://github.com/Kaggle/kaggle-api/wiki/ModelInstance-Usage
+Snippets of code on how to use the model in markdown.
 
 The following template variables can be used in this markdown: 
 

@@ -111,8 +111,6 @@ We currently support the following metadata fields for model instances.
 - tensorRtLlm
 - triton
 
-* klust
-
 ### Licenses
 
 Here is a list of the available licenses for models:

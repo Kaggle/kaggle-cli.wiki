@@ -1,1 +1,1 @@
-Welcome to the kaggle-api wiki!
+The documentation for repo **has moved** to: https://github.com/Kaggle/kaggle-api/tree/main/docs
